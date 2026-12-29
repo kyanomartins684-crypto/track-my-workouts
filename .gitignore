@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Xcode builds and user data
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.dSYM/
+*.ipa
+*.dmg
+.swiftpm/
+
+# Android builds and local machine files
+.gradle/
+.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+
+# Screenshots and preview pictures
+Screenshots/
+screenshot*.png
+preview-live.png
+IconDesign/preview.png

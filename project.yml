@@ -1,0 +1,182 @@
+name: TrackMyWorkouts
+options:
+  bundleIdPrefix: com.trackmyworkouts
+  deploymentTarget:
+    iOS: "16.2"
+    watchOS: "9.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.7"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    SWIFT_STRICT_CONCURRENCY: minimal
+  configs:
+    Debug:
+      CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: W9TS94C32K
+
+fileGroups:
+  - TrackMyWorkouts.storekit
+
+targets:
+  TrackMyWorkouts:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: TrackMyWorkouts
+      - path: TrackMyWorkoutsWidgets/WorkoutLiveActivityAttributes.swift
+      - path: TrackMyWorkouts/Assets.xcassets
+      - path: TrackMyWorkouts/AppIcon.icon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trackmyworkouts.app
+        PRODUCT_NAME: TrackMyWorkouts
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_ENTITLEMENTS: TrackMyWorkouts/TrackMyWorkouts.entitlements
+        SUPPORTS_MACCATALYST: "YES"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator macosx"
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: TrackMyWorkouts/TrackMyWorkouts-Debug.entitlements
+    info:
+      path: TrackMyWorkouts/Info.plist
+      properties:
+        CFBundleDisplayName: Track My Workouts
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.trackmyworkouts.app
+            CFBundleURLSchemes:
+              - trackmyworkouts
+        NSHealthShareUsageDescription: "Track My Workouts reads heart rate, HRV, resting heart rate, sleep and workouts to compute readiness and training load."
+        NSHealthUpdateUsageDescription: "Track My Workouts saves your completed workouts to Apple Health so your Activity rings stay accurate."
+        UIBackgroundModes:
+          - processing
+    dependencies:
+      - target: TrackMyWorkoutsWidgets
+        embed: true
+
+  TrackMyWorkoutsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - path: TrackMyWorkoutsUITests
+    dependencies:
+      - target: TrackMyWorkouts
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trackmyworkouts.uitests
+        TEST_TARGET_NAME: TrackMyWorkouts
+        GENERATE_INFOPLIST_FILE: "YES"
+        CODE_SIGN_STYLE: Automatic
+
+  TrackMyWorkoutsWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - path: Shared
+      - path: TrackMyWorkoutsWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trackmyworkouts.app.widgets
+        PRODUCT_NAME: TrackMyWorkoutsWidgets
+        SKIP_INSTALL: YES
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_ENTITLEMENTS: TrackMyWorkoutsWidgets/TrackMyWorkoutsWidgets.entitlements
+        SUPPORTS_MACCATALYST: "YES"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator macosx"
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: TrackMyWorkoutsWidgets/TrackMyWorkoutsWidgets-Debug.entitlements
+    info:
+      path: TrackMyWorkoutsWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Track My Workouts Widgets
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSSupportsLiveActivities: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  TrackMyWorkoutsWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "9.0"
+    sources:
+      - path: Shared
+      - path: TrackMyWorkoutsWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trackmyworkouts.app.watchkitapp
+        PRODUCT_NAME: TrackMyWorkoutsWatch
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.trackmyworkouts.app
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
+        ENABLE_DEBUG_DYLIB: "NO"
+        CODE_SIGN_ENTITLEMENTS: TrackMyWorkoutsWatch/TrackMyWorkoutsWatch.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: TrackMyWorkoutsWatch/TrackMyWorkoutsWatch-Debug.entitlements
+    info:
+      path: TrackMyWorkoutsWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Track My Workouts
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.trackmyworkouts.app
+        WKRunsIndependentlyOfCompanionApp: true
+        WKBackgroundModes:
+          - workout-processing
+        NSHealthShareUsageDescription: "Track My Workouts reads heart rate, HRV and resting heart rate to power live zones and readiness."
+        NSHealthUpdateUsageDescription: "Track My Workouts saves your completed Apple Watch workouts to Apple Health."
+
+schemes:
+  TrackMyWorkouts:
+    build:
+      targets:
+        TrackMyWorkouts: all
+    run:
+      config: Debug
+      storeKitConfiguration: TrackMyWorkouts.storekit
+    test:
+      config: Debug
+      targets:
+        - TrackMyWorkoutsUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  TrackMyWorkoutsWidgets:
+    build:
+      targets:
+        TrackMyWorkoutsWidgets: all
+    run:
+      config: Debug
+  TrackMyWorkoutsWatch:
+    build:
+      targets:
+        TrackMyWorkoutsWatch: all
+    run:
+      config: Debug

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Track My Workouts</string>
+    <string name="widget_name">Last Workout</string>
+    <string name="widget_description">Your last saved workout and the training load for this week from your saved workouts.</string>
+</resources>

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Gradle 8.14.3 wrapper launcher for this Mac. Uses the installed JDK 21 and
+# the already-downloaded Gradle 8.14.3 distribution. It never downloads a JDK.
+set -e
+export JAVA_HOME=/Users/kyano/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+export ANDROID_HOME=/Users/kyano/Library/Android/sdk
+export ANDROID_SDK_ROOT=/Users/kyano/Library/Android/sdk
+export PATH="$JAVA_HOME/bin:$PATH"
+cd "$(dirname "$0")"
+GRADLE_BIN="$(ls -d "$HOME/.gradle/wrapper/dists/gradle-8.14.3-all"/*/gradle-8.14.3/bin/gradle 2>/dev/null | head -1)"
+if [ -z "$GRADLE_BIN" ]; then
+  for candidate in "$HOME/.gradle/wrapper/dists/gradle-8.14.3-all"/*/gradle-8.14.3/bin/gradle; do
+    if [ -x "$candidate" ]; then GRADLE_BIN="$candidate"; break; fi
+  done
+fi
+if [ -z "$GRADLE_BIN" ]; then
+  echo "Gradle 8.14.3 distribution not found in ~/.gradle/wrapper/dists" >&2
+  exit 1
+fi
+exec "$GRADLE_BIN" "$@"

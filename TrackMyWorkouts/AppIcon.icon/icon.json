@@ -1,0 +1,37 @@
+{
+  "fill": {
+    "solid": "srgb:0.03000,0.02500,0.03000,1.00000"
+  },
+  "fill-specializations": [
+    { "appearance": "dark", "value": "srgb:0.00000,0.00000,0.00000,1.00000" },
+    { "appearance": "tinted", "value": "automatic" }
+  ],
+  "groups": [
+    {
+      "name": "Icon",
+      "layers": [
+        {
+          "name": "Foreground",
+          "image-name": "foreground.png",
+          "opacity": 1.0,
+          "glass": false
+        },
+        {
+          "name": "Middle",
+          "image-name": "mid.png",
+          "opacity": 1.0,
+          "glass": false
+        },
+        {
+          "name": "Background",
+          "image-name": "background.png",
+          "opacity": 1.0
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "circles": ["watchOS"],
+    "squares": "shared"
+  }
+}
